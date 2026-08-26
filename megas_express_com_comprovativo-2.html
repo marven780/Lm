@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megas Express</title>
+<style>
+:root{--blue:#0877d1;--dark:#17212b;--muted:#718096;--bg:#f4f7fb;--line:#e3e8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--dark)}
+.container{max-width:680px;margin:auto;padding:14px}
+.header{background:linear-gradient(135deg,#0877d1,#075ca5);color:#fff;border-radius:22px;padding:22px;margin-bottom:14px;box-shadow:0 8px 24px #0877d125}
+.logo{font-size:25px;font-weight:800}.subtitle{opacity:.9;margin-top:5px}
+.card{background:#fff;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #1522380b;border:1px solid #edf0f4}
+h2{font-size:19px;margin:0 0 16px}.packages{display:grid;gap:10px}
+.package{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:space-between;transition:.15s}
+.package.selected{border:2px solid var(--blue);background:#f2f8ff}
+.left strong{font-size:20px}.left span{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+.price{text-align:right;font-weight:800;font-size:18px}.buy{display:block;margin-top:8px;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+label.title{display:block;font-weight:700;margin-bottom:8px}input[type=text]{width:100%;padding:15px;border:1px solid var(--line);border-radius:13px;font-size:16px;outline:none}
+.payment{background:#f0f7ff;border:1px solid #d7ebff;border-radius:15px;padding:15px;margin-top:14px}
+.payment .number{font-size:21px;font-weight:800;letter-spacing:.5px;margin:5px 0}
+.row{display:flex;justify-content:space-between;gap:10px}.pill{background:#fff;border:1px solid #dce6f0;border-radius:9px;padding:6px 9px;font-size:12px;color:#536171}
+.upload{border:2px dashed #b9c8d8;border-radius:16px;padding:23px;text-align:center;background:#fafcff}
+.upload input{display:none}.choose{display:inline-block;background:#0877d1;color:#fff;padding:12px 18px;border-radius:11px;font-weight:700;cursor:pointer}
+.preview{display:none;max-width:100%;max-height:250px;margin:15px auto 0;border-radius:12px}
+.mainbtn{width:100%;border:0;background:#0877d1;color:#fff;border-radius:13px;padding:15px;font-size:16px;font-weight:800;margin-top:14px}
+.mainbtn:disabled{background:#aeb9c5}
+.status{display:none;margin-top:15px;border-radius:15px;padding:15px;background:#eefaf3;border:1px solid #c9ecd8}
+.status strong{color:#14753d}.small{font-size:13px;color:var(--muted);line-height:1.5}
+.footer{text-align:center;color:#8b96a3;font-size:12px;padding:10px 0 25px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">⚡ Megas Express</div>
+    <div class="subtitle">Compre megas de forma rápida e envie o comprovativo.</div>
+  </div>
+
+  <div class="card">
+    <h2>Escolha o seu pacote</h2>
+    <div class="packages">
+      <div class="package" onclick="selectPackage('1 GB','20 MT','7 dias',this)">
+        <div class="left"><strong>1 GB</strong><span>Internet • Validade: 7 dias</span></div>
+        <div class="price">20 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('2 GB','35 MT','7 dias',this)">
+        <div class="left"><strong>2 GB</strong><span>Internet • Validade: 7 dias</span></div>
+        <div class="price">35 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('3 GB','50 MT','15 dias',this)">
+        <div class="left"><strong>3 GB</strong><span>Internet • Validade: 15 dias</span></div>
+        <div class="price">50 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('5 GB','70 MT','15 dias',this)">
+        <div class="left"><strong>5 GB</strong><span>Internet • Validade: 15 dias</span></div>
+        <div class="price">70 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('7 GB','90 MT','30 dias',this)">
+        <div class="left"><strong>7 GB</strong><span>Internet • Validade: 30 dias</span></div>
+        <div class="price">90 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('10 GB','120 MT','30 dias',this)">
+        <div class="left"><strong>10 GB</strong><span>Internet • Validade: 30 dias</span></div>
+        <div class="price">120 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('15 GB','170 MT','30 dias',this)">
+        <div class="left"><strong>15 GB</strong><span>Internet • Validade: 30 dias</span></div>
+        <div class="price">170 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('20 GB','220 MT','30 dias',this)">
+        <div class="left"><strong>20 GB</strong><span>Internet • Validade: 30 dias</span></div>
+        <div class="price">220 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('25 GB','270 MT','30 dias',this)">
+        <div class="left"><strong>25 GB</strong><span>Internet • Validade: 30 dias</span></div>
+        <div class="price">270 MT<button class="buy">Comprar</button></div>
+      </div>
+      <div class="package" onclick="selectPackage('30 GB','320 MT','30 dias',this)">
+        <div class="left"><strong>30 GB</strong><span>Internet • Validade: 30 dias</span></div>
+        <div class="price">320 MT<button class="buy">Comprar</button></div>
+      </div></div>
+  </div>
+
+  <div class="card">
+    <h2>Dados do pedido</h2>
+    <label class="title">Número que vai receber as megas</label>
+    <input id="phone" type="text" value="857478085" inputmode="numeric">
+    <div class="payment">
+      <div class="small">Faça o pagamento para o número:</div>
+      <div class="number">85 747 8085</div>
+      <div class="small">Depois guarde o comprovativo para enviar abaixo.</div>
+    </div>
+    <div id="summary" class="payment" style="display:none"></div>
+  </div>
+
+  <div class="card">
+    <h2>📎 Enviar comprovativo</h2>
+    <p class="small">Envie uma foto ou imagem do comprovativo do pagamento. O responsável poderá verificar o pedido antes de entregar as megas.</p>
+    <div class="upload">
+      <label class="choose" for="proof">Selecionar comprovativo</label>
+      <input id="proof" type="file" accept="image/*" onchange="previewFile(event)">
+      <div id="filename" class="small" style="margin-top:11px">Nenhum ficheiro selecionado</div>
+      <img id="preview" class="preview">
+    </div>
+    <button id="send" class="mainbtn" onclick="sendProof()" disabled>Enviar comprovativo</button>
+    <div id="status" class="status">
+      <strong>✓ Comprovativo recebido</strong>
+      <div class="small" style="margin-top:6px;color:#456">Pedido <b id="order"></b> criado. Aguarde a confirmação do responsável.</div>
+    </div>
+  </div>
+
+  <div class="card small">
+    🔒 <b>Pagamento e entrega</b><br>
+    Esta versão demonstra o fluxo do pedido. Para receber pagamentos e entregar megas automaticamente, é necessária uma integração autorizada com o serviço de pagamento e com a operadora.
+  </div>
+
+  <div class="footer">Megas Express • Atendimento pelo número 85 747 8085</div>
+</div>
+
+<script>
+let selected=null, proofFile=null;
+
+function selectPackage(gb,price,validity,el){
+  document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  selected={gb,price,validity};
+  const phone=document.getElementById('phone').value.trim();
+  const s=document.getElementById('summary');
+  s.style.display='block';
+  s.innerHTML='<div class="row"><b>Pedido</b><span class="pill">'+gb+'</span></div><div class="row" style="margin-top:9px"><b>Valor</b><span class="pill">'+price+'</span></div><div class="row" style="margin-top:9px"><b>Validade</b><span class="pill">'+validity+'</span></div><div class="small" style="margin-top:10px">Número: <b>'+phone+'</b></div>';
+  updateButton();
+}
+function previewFile(e){
+  proofFile=e.target.files[0];
+  if(!proofFile)return;
+  document.getElementById('filename').textContent='Selecionado: '+proofFile.name;
+  const img=document.getElementById('preview');
+  img.src=URL.createObjectURL(proofFile); img.style.display='block';
+  updateButton();
+}
+function updateButton(){document.getElementById('send').disabled=!(selected&&proofFile)}
+function sendProof(){
+  if(!selected||!proofFile)return;
+  const id='MEG-'+Math.floor(100000+Math.random()*900000);
+  document.getElementById('order').textContent=id;
+  document.getElementById('status').style.display='block';
+  document.getElementById('send').textContent='Comprovativo enviado ✓';
+  document.getElementById('send').disabled=true;
+}
+</script>
+</body>
+</html>
